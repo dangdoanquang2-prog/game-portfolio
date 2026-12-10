@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Đoàn Quang Đăng | Game Product Intern</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      color: #0f172a;
+      background-color: #cbd5e1;
+      line-height: 1.24;
+      font-size: 9pt;
+      -webkit-font-smoothing: antialiased;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 210mm;
+      max-width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #1a1512;
+      color: #f2e9da;
+      padding: 8px 16px;
+      border-bottom: 2px solid #f59e0b;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      font-size: 12px;
+    }
+    .toolbar-controls { display: flex; gap: 8px; align-items: center; }
+    .btn-back {
+      background: #2e241d;
+      color: #f2e9da;
+      border: 1px solid #4a3b31;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 11.5px;
+    }
+    .btn-print {
+      background: #f59e0b;
+      border: 1px solid #d97706;
+      color: #161210;
+      padding: 5px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 11.5px;
+    }
+    .btn-print:hover { background: #fbbf24; }
+
+    .page {
+      width: 210mm;
+      max-width: 100%;
+      min-height: 297mm;
+      margin: 10px auto;
+      background: #ffffff;
+      padding: 7.5mm 11.5mm;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+    .header { text-align: center; margin-bottom: 4px; }
+    .header h1 {
+      font-size: 15.5pt;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #000000;
+      text-transform: uppercase;
+      margin-bottom: 1px;
+    }
+    .header .target-role {
+      font-size: 9.6pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 2px;
+    }
+    .header .contact-line { font-size: 8.8pt; color: #111111; }
+    .header .contact-line a { color: #111111; text-decoration: none; }
+
+    .section { margin-top: 7px; break-inside: avoid; page-break-inside: avoid; }
+    .section-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #000000;
+      border-bottom: 1.2px solid #000000;
+      padding-bottom: 1px;
+      margin-bottom: 3.5px;
+      letter-spacing: 0.3px;
+    }
+    .summary-p { text-align: justify; font-size: 8.9pt; line-height: 1.25; }
+    .entry { margin-bottom: 5px; break-inside: avoid; page-break-inside: avoid; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .org-name { font-weight: 700; font-size: 9.15pt; color: #000000; }
+    .dates { font-size: 8.5pt; font-weight: 600; color: #111111; white-space: nowrap; }
+
+    ul.bullets, ul.compact-list {
+      list-style-type: disc;
+      margin-left: 14px;
+      margin-top: 1.5px;
+      font-size: 8.8pt;
+      line-height: 1.24;
+    }
+    ul.bullets li, ul.compact-list li {
+      margin-bottom: 1.8px;
+      text-align: justify;
+    }
+
+    @page { size: A4 portrait; margin: 7.5mm 11.5mm; }
+    @media print {
+      body { background: #ffffff; }
+      .page { width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
+      .toolbar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>ĐOÀN QUANG ĐĂNG — CV GAME PRODUCT INTERN</strong></div>
+    <div class="toolbar-controls">
+      <a href="index.html" class="btn-back">← Quay lại Portfolio</a>
+      <button class="btn-print" onclick="window.print()">In / Lưu PDF</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <header class="header">
+      <h1>ĐOÀN QUANG ĐĂNG</h1>
+      <div class="target-role">Ứng viên Game Product Intern — VNGGames Launchpad Apprentice 2026</div>
+      <div class="contact-line">
+        (+84) 869 916 373 &bull;
+        <a href="mailto:dangdoanquang2@gmail.com">dangdoanquang2@gmail.com</a> &bull;
+        <a href="https://github.com/dangdoanquang2-prog" target="_blank" rel="noopener">github.com/dangdoanquang2-prog</a>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Tóm Tắt</h2>
+      <p class="summary-p">
+        Sinh viên năm 4 ngành Logistics và Quản lý Chuỗi cung ứng tại UTH (<strong>GPA: 3,85/4,0</strong>), đạt <strong>Top 39 Thách Đấu Đấu Trường Chân Lý VN (Top 0,002%)</strong>. Quen dùng toán xác suất, Excel và Python để tính toán số liệu, cân bằng luật chơi; từng tự viết luật, dựng bản chơi thử và test cân bằng cho 4 dự án game. Sẵn sàng làm <strong>Full-time Onsite</strong> tại VNG Campus để ghép cặp cùng Builder làm và tối ưu game mới.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Thành Tích Chơi Game</h2>
+      <ul class="compact-list">
+        <li><strong>Đấu Trường Chân Lý (TFT / ĐTCL Mobile — VNGGames):</strong> <strong>2 mùa liên tiếp Thách Đấu Server VN</strong> — ID <code>Titovip#1806</code> (Mùa 17: <strong>1.132 ĐNG</strong> / 570 trận; Mùa 18: <strong>1.264 ĐNG</strong> / 511 trận, đỉnh <strong>#39 VN — Top 0,002%</strong>). Đã viết bài nghiên cứu mổ xẻ hệ thống Mùa 17 → Mùa 18 bằng dữ liệu toàn cầu (TwitchTracker, MetaBot.GG 13,26 triệu trận, MetaTFT &amp; Riot Dev Blog) kèm 5 biểu đồ thống kê.</li>
+        <li><strong>Delta Force:</strong> Đạt <strong>Rank Marshal</strong> — chơi nhiều thể loại từ chiến thuật theo lượt đến bắn súng FPS, nắm rõ nhịp độ trận đấu và trải nghiệm người chơi.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Dự Án Game Tự Làm</h2>
+
+      <div class="entry">
+        <div class="entry-row">
+          <span class="org-name">1. IRICH 3D — Miền Tây Sông Nước</span>
+          <span class="dates">TypeScript &bull; React 3D &bull; Socket.IO &bull; Blender</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Phân tích game tham khảo (<em>Century: Golem Edition</em>):</strong> Bấm giờ chơi thử 4 người (<strong>58 phút, 19 vòng, 76 lượt</strong>) để nhận ra trần chứa 10 viên đá là yếu tố chống ôm hàng; áp dụng thành giới hạn <strong>12 tải</strong> (kèm 2 trạm kiểm tra tải ô 8 &amp; 28) trên bàn <strong>40 ô, 5 nông sản, 48 thẻ, 3 cấp phương tiện, mốc 15 điểm</strong>.</li>
+          <li><strong>Chạy thử 200 ván tìm lỗi cân bằng:</strong> Cho 4 bot tự đánh 200 ván trên code luật thật (<strong>200/200 hoàn tất không kẹt</strong>, TB <strong>16,5 vòng</strong>); phát hiện <strong>ghế đi đầu thắng 36,5%</strong> dù đã bù tiền khởi điểm lệch nhau (5đ / 6đ / 7đ / 7đ + 1 Lúa) do lợi thế chạm ô tài nguyên trước 1 nhịp.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-row">
+          <span class="org-name">2. IRICH (Ver 2) — Bàn Cờ Bản Đồ Việt Nam</span>
+          <span class="dates">HTML5/JS &bull; CSS Grid &bull; Python</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Cắt giảm độ phức tạp:</strong> Chủ động bỏ hệ thống 6 Tướng và tinh gọn bản nháp 117 lá dễ làm ván đấu lệch hướng về <strong>40 ô 4 vùng VN tăng dần giá đất ($60–$400)</strong>, thuế tăng theo vùng ($100–$200) và miễn tiền thuê nếu chủ đất đang ở tù.</li>
+          <li><strong>Mở khóa có điều kiện &amp; Phản đòn 5 giây:</strong> Khóa mặc định toán tử xúc xắc (+, -, ×) ở ‘+’ (chỉ mở khi giữ lá <em>Bậc Thầy Thao Túng</em>); mở cửa sổ <strong>5 giây</strong> cho đối thủ chặn bài vừa bốc bằng <em>Ai Cho Mà Lấy</em> hoặc chi <strong>$1.000</strong> cướp lá combo của người dẫn đầu.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-row">
+          <span class="org-name">3. "Đổi Đi" — Game Bài Chiến Thuật 3–5 Người</span>
+          <span class="dates">GDD &amp; Rulebook v0.2 &bull; TypeScript &bull; Socket.IO</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Quy hoạch phạm vi MVP:</strong> Cắt bỏ tài khoản, xếp hạng, 3D, shop để ưu tiên kiểm chứng luật bộ <strong>85 lá bài</strong> (55 thu thập + 30 chức năng / <strong>11 hiệu ứng</strong>) bằng <strong>Rulebook v0.2</strong>, bản web chơi thử chống nhìn bài úp, tự xuất <strong>log CSV/JSON</strong> và <strong>20 kịch bản test lỗi (T01–T20)</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-row">
+          <span class="org-name">4. TitoFoundry 3D — Game Hóa Kiến Thức Chuỗi Cung Ứng</span>
+          <span class="dates">React 3D &bull; Express &bull; TypeScript &bull; Blender</span>
+        </div>
+        <ul class="bullets">
+          <li>Biến quy trình nhà máy <strong>5 phòng ban / 6 trạm (ST01–ST06)</strong> thành <strong>6 chương mở khóa biến số dần (CHP-00→CHP-05)</strong>: từ điểm nghẽn TOC (ST-04), hao hụt 26,2% đến Điểm đặt hàng lại (ROP), mất 6h rửa dị ứng SMED và kho hạn dùng FEFO; thể hiện bằng <strong>Heatmap Nhiệt Tải 3D</strong> và viết hàm bot giải công thức ngành để định chuẩn mốc 1–3 sao.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Học Vấn, Nghiên Cứu &amp; Kinh Nghiệm Dữ Liệu</h2>
+      <div class="entry">
+        <div class="entry-row">
+          <span class="org-name">Trường ĐH Giao thông Vận tải TP.HCM (UTH) — Logistics &amp; Chuỗi cung ứng (CLC)</span>
+          <span class="dates">09/2023 – 06/2027 (Dự kiến)</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>GPA: 3,85/4,0</strong> | Đã hoàn tất Học kỳ Doanh nghiệp &bull; <strong>Đã đăng 2 bài báo Tạp chí JTST (2024–2026):</strong> Trưởng nhóm chạy mô phỏng quy trình kho bãi bằng <strong>AnyLogic 8</strong> (sai số 3,04%), giảm <strong>63,3%</strong> ùn tắc &amp; <strong>20,1%</strong> thời gian xử lý; đồng tác giả bài 2 tính cấu hình xe/cẩu tối ưu (hiệu suất <strong>85,4%</strong>).</li>
+          <li><strong>Kinh nghiệm dữ liệu (2025–11/2026):</strong> <strong>U&amp;I Logistics</strong> (rà soát 15 quy trình, lập lưu đồ SOP &amp; bảng chấm điểm) &bull; <strong>MIT Engineering</strong> (tổng hợp 1.000+ phiếu khảo sát, 63 kịch bản, tự động xuất 26 báo cáo bằng Excel &amp; Python) &bull; <strong>Penguin Global</strong> (làm sạch &amp; đối chiếu dữ liệu).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Kỹ Năng &amp; Công Cụ</h2>
+      <ul class="compact-list">
+        <li><strong>Game Product:</strong> Phân tích Core Loop &amp; Economy, viết GDD / PRD / Rulebook, thiết kế bảng cân bằng số liệu, đọc log playtest.</li>
+        <li><strong>Toán, Excel &amp; Code:</strong> Xác suất – Thống kê (K-S Test, ANOVA), <strong>Excel/Sheets nâng cao</strong> (VBA, Solver, Power Query, Pivot), <strong>Python</strong>, <strong>TypeScript / React 3D / Blender</strong> để tự dựng bản chơi thử; đọc hiểu tài liệu tiếng Anh tốt.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

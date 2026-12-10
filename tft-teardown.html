@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nghiên cứu Hệ thống ĐTCL: Mùa 17 (Thần Không Gian) → Mùa 18 (Đại Ngàn Kỳ Bí) — Đoàn Quang Đăng</title>
+  <meta name="description" content="Phân tích chuyên sâu Game Product về Đấu Trường Chân Lý Mùa 17 vs Mùa 18 bằng dữ liệu toàn cầu (TwitchTracker, MetaBot.GG 13,26 triệu trận, MetaTFT 1,03 triệu trận, Riot Dev Blog) và đối chiếu 1.081 trận Thách Đấu VN." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .research-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    .article-hero {
+      padding: 28px 30px;
+      margin-bottom: 28px;
+      background: linear-gradient(180deg, #251d18 0%, #1a1411 100%);
+    }
+
+    .article-kicker {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .article-title {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.22;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .article-lead {
+      margin: 0 0 18px;
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: #ded4c5;
+      max-width: 960px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #1a1512;
+      border: 2px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .meta-pill strong { color: var(--gold); }
+
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .exec-card {
+      padding: 14px 16px;
+      background: #1a1512;
+      border: 2px solid var(--border);
+      border-top-width: 4px;
+    }
+    .exec-card--red { border-top-color: var(--red); }
+    .exec-card--green { border-top-color: var(--green); }
+    .exec-card--gold { border-top-color: var(--gold); }
+    .exec-card--cyan { border-top-color: var(--cyan); }
+
+    .exec-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .exec-lbl {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .section-block {
+      margin-bottom: 34px;
+      padding: 26px 28px;
+    }
+
+    .sec-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .sec-title {
+      margin: 0 0 14px;
+      font-size: clamp(20px, 2.4vw, 26px);
+      line-height: 1.28;
+      color: var(--gold);
+    }
+
+    .section-block p {
+      margin: 0 0 14px;
+      color: #ded4c5;
+      line-height: 1.7;
+      font-size: 15.8px;
+    }
+
+    .section-block h3 {
+      margin: 22px 0 10px;
+      font-size: 18px;
+      color: var(--text);
+      border-left: 4px solid var(--cyan);
+      padding-left: 12px;
+    }
+
+    .insight-box {
+      padding: 16px 18px;
+      margin: 16px 0 20px;
+      background: #1c1612;
+      border: 1px solid #3c3027;
+      border-left: 4px solid var(--gold);
+    }
+    .insight-box--red { border-left-color: var(--red); background: #231614; }
+    .insight-box--green { border-left-color: var(--green); background: #181c14; }
+    .insight-box--cyan { border-left-color: var(--cyan); background: #211812; }
+
+    .insight-box strong.box-head {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+    .insight-box--red strong.box-head { color: #e8837f; }
+    .insight-box--green strong.box-head { color: #9dc88a; }
+    .insight-box--cyan strong.box-head { color: #eaa467; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .pillar-mini {
+      padding: 16px;
+      background: #1a1512;
+      border: 1px solid #3c3027;
+    }
+    .pillar-mini h4 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      color: var(--gold);
+    }
+    .pillar-mini p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .bullet-list {
+      margin: 10px 0 16px;
+      padding-left: 20px;
+      color: #ded4c5;
+    }
+    .bullet-list li {
+      margin-bottom: 8px;
+      line-height: 1.65;
+      font-size: 15.2px;
+    }
+
+    /* Figures & Zoomable Charts */
+    .figure-card {
+      margin: 18px 0 22px;
+      background: #14100d;
+      border: 2px solid var(--border);
+      padding: 12px;
+    }
+    .figure-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: left;
+    }
+    .figure-trigger img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #3c3027;
+      transition: opacity 0.15s ease;
+    }
+    .figure-trigger:hover img { opacity: 0.94; }
+    .figure-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .figure-zoom-hint {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--cyan);
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .evidence-grid .figure-card { margin: 0; }
+
+    /* Data Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0 20px;
+      border: 2px solid var(--border);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: #1a1512;
+    }
+    .data-table th,
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #2e241d;
+      text-align: left;
+      vertical-align: top;
+    }
+    .data-table th {
+      background: #251d18;
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 12.2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .data-table td.num, .data-table th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+    .data-table tr:hover td { background: rgba(245, 158, 11, 0.06); }
+    .badge-bad { color: #e8837f; font-weight: 700; }
+    .badge-good { color: #9dc88a; font-weight: 700; }
+    .badge-warn { color: #fbbf24; font-weight: 700; }
+
+    .rank-proof-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+      align-items: start;
+      margin: 16px 0;
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .source-list a { color: var(--cyan); text-decoration: none; }
+    .source-list a:hover { text-decoration: underline; }
+
+    .bottom-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 26px;
+      margin-top: 28px;
+    }
+
+    /* Lightbox */
+    .lb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(12, 9, 7, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lb-backdrop.is-open { display: flex; }
+    .lb-inner {
+      max-width: 96vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #1a1512;
+      border: 3px solid var(--gold);
+      padding: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+    .lb-inner img {
+      max-width: 92vw;
+      max-height: 78vh;
+      object-fit: contain;
+      display: block;
+    }
+    .lb-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .exec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col, .three-col, .evidence-grid, .rank-proof-grid { grid-template-columns: 1fr; }
+      .section-block, .article-hero { padding: 20px 18px; }
+    }
+    @media (max-width: 560px) {
+      .exec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="pixel-mouse-canvas" aria-hidden="true"></canvas>
+  <header class="hud-bar" role="banner">
+    <div class="hud-inner">
+      <div class="hud-brand">
+        <span class="pixel-dot" aria-hidden="true"></span>
+        <a href="index.html" class="font-pixel hud-title" style="text-decoration:none;color:inherit;">DANG.QUEST</a>
+        <span class="hud-badge">TFT RESEARCH</span>
+      </div>
+
+      <nav class="hud-nav" aria-label="Điều hướng nhanh">
+        <a href="index.html#case-tft" class="hud-link">← QUAY LẠI PORTFOLIO</a>
+        <a href="cv.html" target="_blank" rel="noopener" class="hud-link">XEM CV</a>
+      </nav>
+
+      <div class="hud-controls">
+        <button id="toggle-fx" class="pixel-btn pixel-btn--sm is-active" type="button" aria-pressed="true" title="Bật/tắt hiệu ứng chuột 8-bit">FX: ON</button>
+        <button id="toggle-crt" class="pixel-btn pixel-btn--sm" type="button" aria-pressed="false">CRT: OFF</button>
+      </div>
+    </div>
+
+    <nav class="jump-bar" aria-label="Mục lục bài nghiên cứu">
+      <div class="jump-inner">
+        <a href="#sec-macro" class="jump-pill is-active">01. Dữ liệu toàn cầu</a>
+        <a href="#sec-s17" class="jump-pill">02. Mổ xẻ Mùa 17</a>
+        <a href="#sec-s18" class="jump-pill">03. Cách Mùa 18 sửa</a>
+        <a href="#sec-s18-flaws" class="jump-pill">04. Hạn chế Mùa 18</a>
+        <a href="#sec-challenger" class="jump-pill">05. Đối chiếu Thách Đấu</a>
+        <a href="#sec-lessons" class="jump-pill">06. Bài học thiết kế</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="research-wrap">
+    <!-- ARTICLE HERO & EXECUTIVE VERDICT -->
+    <article class="article-hero pixel-box">
+      <div class="article-kicker">PHÂN TÍCH GAME // ĐẤU TRƯỜNG CHÂN LÝ (TFT)</div>
+      <h1 class="article-title">
+        Tại sao ĐTCL Mùa 17 (Thần Không Gian) thành "mùa dở" và Mùa 18 (Đại Ngàn Kỳ Bí) đã sửa hệ thống như thế nào?
+      </h1>
+      <p class="article-lead">
+        <strong>Tóm tắt chính:</strong> Mùa 17 giảm sâu không phải do vài bản cân bằng lệch tay, mà do <strong>ba lỗi thiết kế hệ thống dưới áp lực dồn lịch sang Unreal Engine</strong>: bỏ Vòng Đi Chợ làm mất cơ chế gỡ hữu hình và tương tác giữa 8 người; khóa trần lễ vật Thần Giới ở mức ≤8 vàng nhưng lại ép gắn mảnh đồ gây rối; và thu hẹp bể tướng từ 100 xuống 63 nhưng nhồi nhiều bài điều kiện kén khung kèm thiếu Tank đa dụng. Sang Mùa 18, dù bản 18.1 dính nhiều lỗi kỹ thuật Unreal Engine, tỉ lệ giữ chân cuối mùa vẫn tăng lại từ 34,6% lên 45,8% nhờ mang Vòng Đi Chợ trở lại, dùng mạng tộc 3-hệ mở độ linh hoạt cho tướng 4-tiền, và đưa cơ chế Tinh Linh (Wisps) tiêu vàng trực tiếp từng vòng.
+      </p>
+
+      <div class="meta-strip">
+        <span class="meta-pill">Tác giả: <strong>Đoàn Quang Đăng (Titovip#1806 — VN)</strong></span>
+        <span class="meta-pill">Lượng xem: <strong>TwitchTracker (13 tháng)</strong></span>
+        <span class="meta-pill">Dữ liệu trận đấu: <strong>MetaBot.GG (13,26M trận) &amp; MetaTFT (1,03M trận 18.7)</strong></span>
+        <span class="meta-pill">Nguồn chính thức: <strong>Riot Dev Blog</strong></span>
+      </div>
+
+      <div class="exec-grid">
+        <div class="exec-card exec-card--red">
+          <div class="exec-num text-red">-56,1%</div>
+          <div class="exec-lbl">Tổng giờ xem Twitch toàn cầu của Mùa 17 (28,43M giờ) so với Mùa 16 (64,69M giờ), chạm đáy 5.296 người xem tháng 07/2026.</div>
+        </div>
+        <div class="exec-card exec-card--green">
+          <div class="exec-num text-green">34,6% → 45,8%</div>
+          <div class="exec-lbl">Tỉ lệ giữ chân Đỉnh→Đáy toàn cầu hồi phục +11,2 điểm % ở Mùa 18; đáy cuối mùa (7.261) cao hơn Mùa 17 tới +37,1%.</div>
+        </div>
+        <div class="exec-card exec-card--cyan">
+          <div class="exec-num text-cyan">2,85 → 0,62 hạng</div>
+          <div class="exec-lbl">Độ chênh bài mạnh/yếu toàn server thu hẹp rõ: M17 lệch từ 2,57 → 5,42 (Lulu 5,03% PR) sang M18 Bản 18.7 đều hơn (3,73 → 4,35).</div>
+        </div>
+        <div class="exec-card exec-card--gold">
+          <div class="exec-num text-gold">VN #1 (36,0%)</div>
+          <div class="exec-lbl">Việt Nam dẫn đầu 15 máy chủ Riot (491.953 người chơi tuần 1; tổng cuối M18 đạt 5,37M) — cho thấy vì sao tối ưu Mobile rất quan trọng.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 1: GLOBAL DATA & MARKET CONTEXT -->
+    <section id="sec-macro" class="section-block pixel-box">
+      <div class="sec-tag">PHẦN 01 // BỨC TRANH THỊ TRƯỜNG &amp; LƯỢNG XEM</div>
+      <h2 class="sec-title">Nhận xét "Mùa 17 chán" thể hiện rõ qua số liệu người xem và người chơi toàn cầu</h2>
+
+      <p>
+        Để kiểm tra xem Mùa 17 có thật sự yếu hơn mặt bằng chung hay chỉ do cảm tính cá nhân, cần đối chiếu số liệu toàn thị trường. Do Riot không công khai lượng người chơi đồng thời (CCU), ba bộ số liệu đáng tin cậy nhất phản ánh sức khỏe từng mùa gồm: <strong>(1) Lượng xem &amp; số kênh phát trực tiếp trên Twitch (TwitchTracker)</strong>, <strong>(2) Quy mô &amp; phân bổ 15 máy chủ Xếp Hạng (MetaBot.GG)</strong>, và <strong>(3) Độ lệch hạng giữa các đội hình trên hàng trăm nghìn đến hàng triệu trận (MetaBot.GG &amp; MetaTFT)</strong>.
+      </p>
+
+      <div class="figure-card">
+        <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/chart_01_global_viewership_retention.png" data-zoom-caption="Biểu đồ 1: Lượng xem Twitch hàng tháng (12/2025 – 12/2026) và so sánh chỉ số giữ chân Mùa 17 vs Mùa 18. Nguồn: TwitchTracker.">
+          <img src="assets/tft_research/chart_01_global_viewership_retention.png" alt="Biểu đồ lượng xem Twitch toàn cầu ĐTCL từ tháng 12/2025 đến 12/2026" loading="lazy" />
+        </button>
+        <div class="figure-cap">
+          <span><strong>Biểu đồ 1.</strong> Lượng xem Twitch từ Mùa 16 → Mùa 17 → Mùa 18 → đầu Mùa 19. Mùa 17 giảm 3 tháng liên tiếp xuống đáy 5.296 người xem / 99 kênh vào tháng 07/2026 (Nguồn: TwitchTracker).</span>
+          <span class="figure-zoom-hint">[BẤM PHÓNG TO]</span>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Giai đoạn (4 tháng)</th>
+              <th class="num">Tháng cao nhất</th>
+              <th class="num">Tháng đáy</th>
+              <th class="num">Giữ chân Đỉnh→Đáy</th>
+              <th class="num">TB 4 tháng</th>
+              <th class="num">Tổng giờ xem</th>
+              <th class="num">Kênh phát (Đỉnh→Đáy)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mùa 16 — Lore &amp; Legends</strong> (12/2025–03/2026)</td>
+              <td class="num">33.818</td>
+              <td class="num">9.258</td>
+              <td class="num">27,4%</td>
+              <td class="num">22.401</td>
+              <td class="num">64,69M</td>
+              <td class="num">416 → 165</td>
+            </tr>
+            <tr>
+              <td><strong>Mùa 17 — Thần Không Gian</strong> (04–07/2026)</td>
+              <td class="num badge-bad">15.301</td>
+              <td class="num badge-bad">5.296</td>
+              <td class="num badge-bad">34,6%</td>
+              <td class="num badge-bad">9.745</td>
+              <td class="num badge-bad">28,43M (-56,1%)</td>
+              <td class="num badge-bad">259 → 99 (-61,8%)</td>
+            </tr>
+            <tr>
+              <td><strong>Mùa 18 — Đại Ngàn Kỳ Bí</strong> (08–11/2026)</td>
+              <td class="num badge-good">15.841</td>
+              <td class="num badge-good">7.261</td>
+              <td class="num badge-good">45,8% (+11,2đ%)</td>
+              <td class="num badge-good">10.405 (+6,8%)</td>
+              <td class="num badge-good">30,39M (+6,9%)</td>
+              <td class="num badge-good">219 → 111 (-49,3%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Chênh lệch rõ nhất thể hiện khi so sánh <strong>tháng 04/2026 với tháng 09/2026</strong>: Mùa 17 mở màn chỉ đạt 15.301 người xem trung bình (chưa bằng một nửa mức mở màn 33.818 của Mùa 16) rồi giảm liên tục suốt 3 tháng tiếp theo (-25,8%, -38,0%, -24,7%). Đến tháng 07/2026, ngay cả khi giải chung kết thế giới <em>Tactician's Crown</em> kéo đỉnh ngắn hạn lên 74.703, lượng xem trung bình cả tháng vẫn rớt xuống <strong>5.296</strong> và số kênh phát giảm từ 259 còn <strong>99 kênh</strong>. Ngược lại, Mùa 18 mở màn cuối tháng 08 trong tình trạng nhiều lỗi kỹ thuật từ Unreal Engine (chỉ 8.541), nhưng sau khi các bản vá ổn định ra mắt vào tháng 09/2026, lượng xem tăng +85,5% lên <strong>15.841</strong> — vượt đỉnh ra mắt Mùa 17 — và giữ đáy cuối mùa ở mức <strong>7.261 (+37,1% so với đáy Mùa 17)</strong>.
+      </p>
+
+      <h3>Quy mô thị trường 15 máy chủ (Việt Nam #1) &amp; hành vi tiêu vàng trên 13,26 triệu trận</h3>
+      <div class="figure-card">
+        <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/chart_02_global_market_and_benchmarks.png" data-zoom-caption="Biểu đồ 2: Thị phần 15 máy chủ Xếp Hạng (VN #1 với 36,0%) và mức tiêu vàng vs tướng 4–5 tiền trên 13.263.100 trận Xếp Hạng. Nguồn: MetaBot.GG.">
+          <img src="assets/tft_research/chart_02_global_market_and_benchmarks.png" alt="Biểu đồ thị phần 15 máy chủ ĐTCL và chuẩn kinh tế trên 13,26 triệu trận" loading="lazy" />
+        </button>
+        <div class="figure-cap">
+          <span><strong>Biểu đồ 2.</strong> (Trái) Việt Nam chiếm 36,0% tổng người chơi Xếp Hạng trên 15 máy chủ Riot ngoài Trung Quốc. (Phải) Trên 13,26 triệu trận, người chơi rank cao tiêu cạn vàng dư (-53,5%) để nâng cấp tướng 4–5 tiền (+66,3%). Nguồn: MetaBot.GG.</span>
+          <span class="figure-zoom-hint">[BẤM PHÓNG TO]</span>
+        </div>
+      </div>
+
+      <p>
+        Số liệu từ MetaBot.GG trên 15 máy chủ Riot (tổng cuối Mùa 18 đạt <strong>5.368.028 tài khoản Xếp Hạng</strong>; tuần đầu mùa mới đạt 1.367.546 tài khoản) cho thấy một điểm rất đáng lưu ý về vận hành sản phẩm tại Việt Nam: <strong>máy chủ VN đứng #1 thế giới với 491.953 người chơi (chiếm 36,0%)</strong> — lớn hơn cả Hàn Quốc (20,4%) và Bắc Mỹ (7,2%) cộng lại. Vì người chơi Việt Nam sử dụng ĐTCL Mobile (do VNGGames phát hành) rất nhiều trên điện thoại tầm trung, mọi lỗi ngốn RAM (Mùa 17) hay giật khung hình khi mới lên Unreal Engine (đầu Mùa 18) đều ảnh hưởng trực tiếp tới tập người chơi lớn nhất toàn cầu.
+      </p>
+
+      <div class="evidence-grid">
+        <div class="figure-card">
+          <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/global_twitchtracker_2026.webp" data-zoom-caption="Bảng thống kê lượng xem từng tháng từ 09/2025 đến 12/2026. Nguồn: TwitchTracker.">
+            <img src="assets/tft_research/global_twitchtracker_2026.webp" alt="Bảng thống kê TwitchTracker 2026" loading="lazy" />
+          </button>
+          <div class="figure-cap">
+            <span><strong>Dữ liệu gốc 1:</strong> Bảng thống kê từng tháng (Nguồn: TwitchTracker).</span>
+            <span class="figure-zoom-hint">[PHÓNG TO]</span>
+          </div>
+        </div>
+        <div class="figure-card">
+          <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/global_metabot_regions.webp" data-zoom-caption="Phân bố 15 máy chủ Riot — Việt Nam dẫn đầu 491.953 người chơi (36,0%). Nguồn: MetaBot.GG.">
+            <img src="assets/tft_research/global_metabot_regions.webp" alt="Bảng phân bố 15 máy chủ MetaBot.GG" loading="lazy" />
+          </button>
+          <div class="figure-cap">
+            <span><strong>Dữ liệu gốc 2:</strong> Phân bố 15 máy chủ Riot — VN #1 toàn cầu (Nguồn: MetaBot.GG).</span>
+            <span class="figure-zoom-hint">[PHÓNG TO]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: POST-MORTEM OF SET 17 -->
+    <section id="sec-s17" class="section-block pixel-box">
+      <div class="sec-tag">PHẦN 02 // MỔ XẺ MÙA 17 (THẦN KHÔNG GIAN — 04/2026 ĐẾN 07/2026)</div>
+      <h2 class="sec-title">Vì sao Mùa 17 thành "bãi rác meta": lịch sản xuất bị rút ngắn và 4 lỗi thiết kế</h2>
+
+      <div class="figure-card">
+        <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/riot_dev_set17_reviewed.jpg" data-zoom-caption="Bài hậu kiểm chính thức Riot Games — Dev TFT: SPACE GODS Reviewed (Alex 'BlueVelvet' Cole, Tim 'Truexy' Jiang, Noemi 'Bluecove' Coute). Nguồn: Riot Dev Blog.">
+          <img src="assets/tft_research/riot_dev_set17_reviewed.jpg" alt="Bài hậu kiểm chính thức Riot Dev Blog Space Gods Reviewed" loading="lazy" />
+        </button>
+        <div class="figure-cap">
+          <span><strong>Nguồn chính thức:</strong> Bài viết <em>Dev TFT: SPACE GODS Reviewed</em> (Riot Dev Blog), nơi Riot xác nhận phải đổi lịch phát triển với Mùa 18 để kịp chuyển sang Unreal Engine.</span>
+          <span class="figure-zoom-hint">[BẤM PHÓNG TO]</span>
+        </div>
+      </div>
+
+      <p>
+        Trong bài tổng kết mùa phát hành tháng 08/2026, Riot cho biết <strong><em>Thần Không Gian</em> ban đầu dự kiến làm Mùa 18</strong>, nhưng bị đẩy lên thành Mùa 17 với thời gian phát triển rút ngắn rõ rệt để nhường lịch hoàn tất việc chuyển sang <strong>Unreal Engine</strong> vào Mùa 18. Chính sự gấp gáp này kéo theo 4 lỗi hệ thống:
+      </p>
+
+      <div class="two-col">
+        <div class="pillar-mini">
+          <h4>1. Bỏ Vòng Đi Chợ → Mất cơ chế gỡ hữu hình &amp; tương tác cả phòng</h4>
+          <p>Riot bỏ Vòng Đi Chợ để lấy chỗ đặt cơ chế <em>Thần Giới (Realm of the Gods)</em> tại các vòng 2-4, 3-4, 4-4. Kết quả làm mất hai yếu tố quan trọng: <strong>(a) Cơ chế gỡ sẽ giảm tác dụng nếu người chơi không tự chọn được thứ mình cần</strong> — dù giao diện có báo người máu thấp nhận thêm đồ ở gói Pengu, nó vẫn không thay thế được việc tự chạy ra nhặt mảnh đồ mong muốn; <strong>(b) Mất màn tranh đồ giữa 8 người</strong> làm các ván đấu trở nên tẻ nhạt, ai tự chơi bàn người nấy.</p>
+        </div>
+        <div class="pillar-mini">
+          <h4>2. Khóa trần lễ vật ≤8 vàng &amp; ép ghép mảnh đồ gây mệt</h4>
+          <p>Do thiếu thời gian hoàn thiện, bản gốc của Thần Giới (sửa cả phân phối Lõi &amp; đồ quái) bị cắt bỏ. Sợ lặp lại lạm phát 4-tiền 3 sao như cơ chế <em>Hack</em> Mùa 14, Riot khóa trần giá trị mọi lễ vật Thần ở mức <strong>≤8 vàng</strong> rồi gắn kèm mảnh trang bị để ép người chơi cân nhắc. Hệ quả là trận đấu vừa thiếu đột biến vì quà bị giới hạn thấp, vừa gây mệt vì phải tính quá nhiều điều kiện — vậy mà bản 17.1 vẫn lạm phát nặng, buộc Riot tung hotfix <strong>17.1B</strong> xóa hàng loạt Lõi kinh tế/nhân bản (Kim Long, Đánh Là Trúng, Đội Hình Tối Ưu) và giảm sức mạnh <em>Mecha</em> (50%→40% máu), <em>Space Groove</em> (12%→11% tốc đánh), <em>Viktor, Jax, LeBlanc</em>.</p>
+        </div>
+        <div class="pillar-mini">
+          <h4>3. Thiếu Tank đa dụng &amp; phải sửa gấp bằng Morgana bản 17.3</h4>
+          <p>Dàn chống chịu đầu mùa bị khóa điều kiện quá chặt: <em>Mighty Mech</em> chỉ dùng trong bài Mech, <em>Rhaast</em> bắt đánh nhiều tộc ngang, <em>Tahm Kench</em> bị dồn sức mạnh vào tạo tài nguyên thay vì độ trâu. Cả phòng 8 người tranh nhau đúng vài con tank dễ kẹp như <strong>Nunu</strong> (4 vàng Chiêm Tinh/Tiên Phong) và <strong>Rammus</strong>. Đến bản <strong>17.3</strong>, Riot buộc phải <strong>hạ bậc tướng 5-tiền Morgana xuống 4-tiền</strong> để bổ sung tank đa dụng — nhưng vẫn kém hiệu quả vì Morgana không khớp khung tộc có sẵn.</p>
+        </div>
+        <div class="pillar-mini">
+          <h4>4. Quá nhiều bài kén điều kiện &amp; phụ thuộc 5-tiền / Ấn</h4>
+          <p>Giảm từ 100 tướng (Mùa 16) về lại khung ~63 tướng nhưng Riot lại làm dẹt các tộc dọc và tạo nhiều cơ chế phụ thuộc RNG đầu trận (<em>Psionic</em> phụ thuộc đồ, <em>Stargazer / Chiêm Tinh</em> phụ thuộc ô, <em>Arbiter</em>, <em>Graves</em>). Trên bể tướng hẹp, các điều kiện này biến thành "cửa đóng" khóa người chơi vào vài khung cố định. Cộng thêm việc bỏ <em>Vòng Kỳ Ngộ</em> lúc ra mắt, thiếu Lõi Tướng ngày 1, và nhốt mốc dọc lớn sau tướng 5-tiền (<em>Hắc Tinh 6</em> cần Jhin, <em>Space Groove 7</em> cần Blitzcrank) làm Ấn trở thành điều kiện bắt buộc — chưa kể mô hình các vị Thần ngốn nhiều RAM Mobile trên engine cũ.</p>
+        </div>
+      </div>
+
+      <h3>Số liệu toàn cầu cho thấy độ chênh "bãi rác meta" Mùa 17 vs độ cân bằng Mùa 18</h3>
+      <div class="figure-card">
+        <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/chart_03_global_meta_health_s17_vs_s18.png" data-zoom-caption="Biểu đồ 3: Độ chênh thứ hạng đội hình Mùa 17 (Nguồn: MetaBot.GG) và độ cân bằng đa lối chơi Mùa 18 Bản 18.7 trên 212.870 bàn Lục Bảo+ (Nguồn: MetaTFT).">
+          <img src="assets/tft_research/chart_03_global_meta_health_s17_vs_s18.png" alt="Biểu đồ so sánh độ phân cực meta toàn cầu Mùa 17 và Mùa 18" loading="lazy" />
+        </button>
+        <div class="figure-cap">
+          <span><strong>Biểu đồ 3.</strong> (Trái) Mùa 17 chênh tới 2,85 hạng giữa bài đầu bảng (2,57–3,12) và bài lệch khung (4,87–5,42); bài #1 <em>Replicator Lulu</em> chiếm 5,03% Pick Rate. (Phải) Mùa 18 Bản 18.7 có đủ Standard, Fast 9 và Reroll Lv6/7 trong khoảng 3,73–4,35.</span>
+          <span class="figure-zoom-hint">[BẤM PHÓNG TO]</span>
+        </div>
+      </div>
+
+      <div class="insight-box insight-box--red">
+        <strong class="box-head">Mức độ dồn bài vào một số khung &amp; tướng 5-tiền Hiểm Họa ở Mùa 17 (Nguồn: MetaBot.GG)</strong>
+        Trên bảng chốt mùa của MetaBot.GG, <strong>Replicator Lulu</strong> chiếm tới <strong>5,03% Pick Rate</strong> (Avg 3,10 | Top 4 75,81% | Top 1 26,54%) — gấp <strong>3,2 lần</strong> bài đứng thứ hai là <em>Fateweaver Jax</em> (1,58% PR), còn nhóm bài mạnh đầu bảng như <em>Conduit Miss Fortune</em> (Avg 2,81 | Top 4 80,79%) đều ở mức tranh giành cao (<em>Extremely Contested</em>). Trong bảng Tộc/Hệ toàn server (45 tộc), cả 5 vị trí dẫn đầu đều là tướng 5-tiền hoặc Hiểm Họa đơn lẻ được kẹp vào mọi đội hình: <strong>Redeemer (Rhaast) 22,27% PR</strong>, <strong>Bulwark (Shen) 18,23% PR</strong> (Avg 3,48), <strong>Dark Lady (Morgana) 16,17% PR</strong>, <strong>Party Animal (Blitzcrank) 13,32% PR</strong>. Ngược lại, các bài lệch khung tụt sâu xuống cuối bảng: <em>Fateweaver Corki</em> Avg 5,42 (Top 4 35,0%), <em>Conduit ASol</em> 4,98, <em>N.O.V.A. Aatrox</em> 4,90, <em>Brawler Cho'Gath</em> 4,87.
+      </div>
+
+      <div class="figure-card">
+        <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/chart_05_stage_tempo_and_traits.png" data-zoom-caption="Biểu đồ 4: Nhịp tụt máu Top 4 vs Bot 4 theo Stage trên 997 phòng Xếp Hạng (chênh 24 HP tại 4-1) & phân bổ Pick Rate kẹp 5-tiền vs Tộc chính. Nguồn: MetaBot.GG.">
+          <img src="assets/tft_research/chart_05_stage_tempo_and_traits.png" alt="Biểu đồ nhịp tụt máu theo Stage và phân bổ Tộc/Hệ 5-tiền Mùa 17 vs Mùa 18" loading="lazy" />
+        </button>
+        <div class="figure-cap">
+          <span><strong>Biểu đồ 4.</strong> (Trái) Qua 997 phòng Xếp Hạng đo thực tế, nhóm Bot 4 tụt xuống 40 HP tại Stage 4-1 (kém nhóm Top 4 tới 24 HP) đúng thời điểm Vòng Đi Chợ 3-4 vừa trôi qua. (Phải) Mùa 17 dồn tỉ lệ xuất hiện vào các 5-tiền đơn lẻ (<em>Rhaast</em> 22,3% PR, <em>Shen</em> 18,2% PR), trong khi Mùa 18 tách rõ nhóm 5-tiền giữ ngưỡng thắng và các Tộc cốt lõi (Nguồn: MetaBot.GG).</span>
+          <span class="figure-zoom-hint">[BẤM PHÓNG TO]</span>
+        </div>
+      </div>
+
+      <div class="evidence-grid">
+        <div class="figure-card">
+          <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/global_metabot_set17_comps.webp" data-zoom-caption="Bảng đội hình chốt Mùa 17 (Set 17) — Conduit Miss Fortune & Fateweaver Jax ở mức Extremely Contested. Nguồn: MetaBot.GG.">
+            <img src="assets/tft_research/global_metabot_set17_comps.webp" alt="Bảng meta Mùa 17 trên MetaBot.GG" loading="lazy" />
+          </button>
+          <div class="figure-cap">
+            <span><strong>Dữ liệu gốc 3:</strong> Bảng meta chốt Mùa 17 — nhóm bài đầu bảng đều <em>Extremely Contested</em> (Nguồn: MetaBot.GG).</span>
+            <span class="figure-zoom-hint">[PHÓNG TO]</span>
+          </div>
+        </div>
+        <div class="figure-card">
+          <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/global_metatft_18_7_comps.webp" data-zoom-caption="Bảng đội hình Bản 18.7 (Lục Bảo+, 212.870 bàn phân tích trên tổng 1.032.909 trận toàn cầu). Nguồn: MetaTFT.">
+            <img src="assets/tft_research/global_metatft_18_7_comps.webp" alt="Bảng meta Bản 18.7 trên MetaTFT" loading="lazy" />
+          </button>
+          <div class="figure-cap">
+            <span><strong>Dữ liệu gốc 4:</strong> Bảng meta Bản 18.7 (212.870 bàn Lục Bảo+) — Standard, Fast 9, Reroll Lv7 cùng nằm S-tier với Pick Rate 0,12–0,27/phòng (Nguồn: MetaTFT).</span>
+            <span class="figure-zoom-hint">[PHÓNG TO]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HOW SET 18 FIXED THE CORE LOOP -->
+    <section id="sec-s18" class="section-block pixel-box">
+      <div class="sec-tag">PHẦN 03 // CÁCH MÙA 18 (ĐẠI NGÀN KỲ BÍ — 08/2026 ĐẾN 11/2026) SỬA HỆ THỐNG</div>
+      <h2 class="sec-title">4 thay đổi giúp Mùa 18 giữ chân người chơi tốt hơn dù vẫn dùng khung 65 tướng</h2>
+
+      <div class="figure-card">
+        <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/riot_dev_set18_reviewed.jpg" data-zoom-caption="Bài hậu kiểm chính thức Riot Games — Dev TFT: Enchanted Wilds Reviewed (BlueVelvet, Truexy, Matthew 'Witty' Wittrock). Nguồn: Riot Dev Blog.">
+          <img src="assets/tft_research/riot_dev_set18_reviewed.jpg" alt="Bài hậu kiểm chính thức Riot Dev Blog Enchanted Wilds Reviewed" loading="lazy" />
+        </button>
+        <div class="figure-cap">
+          <span><strong>Nguồn chính thức:</strong> Bài viết <em>Dev TFT: Enchanted Wilds Reviewed</em> (Riot Dev Blog) đánh giá mạng tộc/hệ, Tinh Linh (Wisps) và quá trình chuyển sang Unreal Engine.</span>
+          <span class="figure-zoom-hint">[BẤM PHÓNG TO]</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="pillar-mini">
+          <h4>1. Trả lại Vòng Đi Chợ &amp; Vòng Kỳ Ngộ từ ngày 1</h4>
+          <p>Khôi phục cơ chế lội ngược dòng quen thuộc và pha tranh đồ giữa 8 người chơi ngay từ đầu mùa. Kết hợp với nhịp chuyển round gọn hơn sau khi đổi engine, giai đoạn Stage 3–4 quay lại đúng tính đối kháng của ĐTCL: người yếu máu chủ động lấy mảnh đồ chuẩn để xoay bài giữ top.</p>
+        </div>
+        <div class="pillar-mini">
+          <h4>2. Dùng mạng tộc 3-hệ để bù cho bể 65 tướng</h4>
+          <p>Vì không kịp đưa cơ chế Mở Khóa (Unlocks) của Mùa 16 sang Mùa 18, Riot bù lại bằng cấu trúc 65 tướng / 35 tộc/hệ liên kết chặt: <strong>(a)</strong> Nhồi nhiều <strong>tướng 3 tộc/hệ</strong> giá rẻ–trung (Yorick, Rakan, Akali, Kog'Maw, Mama Beak, Azir); <strong>(b)</strong> Các tộc nhỏ 2 mốc dễ kẹp (<em>Primal, Flora Fatalis</em>); <strong>(c)</strong> Mốc kích hoạt (3) có hiệu ứng rõ ràng trên bàn cờ (3 Thần Rừng trồng cây, 3 Quái Rừng đánh dấu Alpha, 3 Hoa Linh nâng Wisp); và <strong>(d)</strong> <strong>Tộc dư tướng</strong> như Quái Rừng 11/10 để người mới dễ xoay tướng trong khung dọc.</p>
+        </div>
+        <div class="pillar-mini">
+          <h4>3. Cơ chế Tinh Linh (Wisps) — Tiêu vàng linh hoạt thay trần cứng ≤8 vàng</h4>
+          <p>Cải tiến từ Bùa (Charms) Mùa 12: xuất hiện cách lượt ở ô phải cửa hàng với <strong>7 nhóm</strong> (Tướng, Chiến đấu, Tiện ích, Cửa hàng, Vàng/XP, Mạo hiểm, Trang bị), <strong>tự bay đi sau pha chuẩn bị để lộ tướng ẩn phía sau</strong> nên không làm mất slot roll, và hiện biểu tượng cạnh thanh máu Linh Thú cho cả phòng soi. Về mặt kinh tế, Wisp buộc người chơi cân nhắc liên tục giữa chi vàng mua sức mạnh giữ máu ngay hay giữ tiền đẩy cấp 9–10 (từ vài vàng đầu trận tới <em>Hero of Prophecy</em> 35 vàng ở Cấp 10).</p>
+        </div>
+        <div class="pillar-mini">
+          <h4>4. Dàn 4-tiền đa dụng &amp; Độ cân bằng giữ đến cuối mùa</h4>
+          <p>Các chủ lực 4-tiền AP (<em>Soraka, Zyra, Morgana</em>) và AD (<em>Ezreal, Sivir, Aphelios</em>) chỉ cần 1 tộc phụ để phát huy tác dụng, đi kèm dàn Tank đa dụng thật sự (<em>Người Đá/Sentinel, Amumu, Malphite</em>). Nhờ đó đến tận hai bản cuối <strong>18.6–18.7</strong>, người chơi vẫn tự tìm ra các bài mới (<em>Ahri/Ezreal, Aphelios/Nidalee, Solar reroll</em>) mà không cần bản vá ép meta. Trên <strong>1.032.909 trận Bản 18.7 (MetaTFT)</strong>, bài phổ biến nhất trên MetaBot.GG (<em>Rapidfire Mama Beak</em>) chỉ chiếm <strong>2,70% PR</strong> (gần bằng một nửa so với 5,03% của Lulu M17), và 4 tộc chính (<em>Lunar 4,13 | Riftbeast 4,18 | Invoker 4,22 | Executioner 4,28</em>) chênh lệch rất ít.</p>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Đội hình tiêu biểu Bản 18.7 (MetaTFT Emerald+ · 212.870 bàn)</th>
+              <th>Lối chơi</th>
+              <th class="num">Hạng TB</th>
+              <th class="num">Tỉ lệ chọn / phòng</th>
+              <th class="num">Top 1 (%)</th>
+              <th class="num">Top 4 (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Vanguard Aphelios</strong></td>
+              <td>Standard (4-tiền)</td>
+              <td class="num badge-good">3,73</td>
+              <td class="num">0,12</td>
+              <td class="num">12,2%</td>
+              <td class="num badge-good">66,7%</td>
+            </tr>
+            <tr>
+              <td><strong>Vanguard Sentinel</strong></td>
+              <td>Fast 9</td>
+              <td class="num badge-good">3,96</td>
+              <td class="num">0,18</td>
+              <td class="num badge-good">21,1%</td>
+              <td class="num">58,8%</td>
+            </tr>
+            <tr>
+              <td><strong>Summoner Mama Beak</strong></td>
+              <td>Reroll Cấp 7</td>
+              <td class="num">4,00</td>
+              <td class="num">0,27</td>
+              <td class="num">10,9%</td>
+              <td class="num">60,8%</td>
+            </tr>
+            <tr>
+              <td><strong>Vanguard Morgana</strong></td>
+              <td>Fast 9</td>
+              <td class="num">4,05</td>
+              <td class="num">0,36</td>
+              <td class="num badge-good">21,2%</td>
+              <td class="num">56,1%</td>
+            </tr>
+            <tr>
+              <td><strong>Brawler Teemo</strong></td>
+              <td>Reroll Cấp 6</td>
+              <td class="num">4,10</td>
+              <td class="num">0,23</td>
+              <td class="num">8,2%</td>
+              <td class="num">59,7%</td>
+            </tr>
+            <tr>
+              <td><strong>Flora Fatalis Azir</strong></td>
+              <td>Reroll Cấp 7</td>
+              <td class="num">4,16</td>
+              <td class="num">0,21</td>
+              <td class="num">12,8%</td>
+              <td class="num">57,0%</td>
+            </tr>
+            <tr>
+              <td><strong>Fae Tristana</strong></td>
+              <td>Reroll Cấp 7</td>
+              <td class="num">4,35</td>
+              <td class="num">0,13</td>
+              <td class="num">12,2%</td>
+              <td class="num">52,9%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LIMITATIONS OF SET 18 -->
+    <section id="sec-s18-flaws" class="section-block pixel-box">
+      <div class="sec-tag">PHẦN 04 // NHỮNG HẠN CHẾ CÒN SÓT CỦA MÙA 18</div>
+      <h2 class="sec-title">Mùa 18 sửa được lõi gameplay, nhưng vẫn lộ 4 vấn đề về kỹ thuật và cân bằng</h2>
+
+      <p>
+        Đặt Mùa 18 lên bàn cân một cách công bằng cũng giúp nhìn rõ những điểm còn hụt của bản cập nhật này. Đối chiếu bài tổng kết <em>Enchanted Wilds Reviewed</em> của Riot với quá trình vận hành từ 18.1 đến 18.7, Mùa 18 còn 4 hạn chế đáng chú ý:
+      </p>
+
+      <div class="two-col">
+        <div class="insight-box insight-box--red" style="margin:0;">
+          <strong class="box-head">1. Dữ liệu test PBE bị lệch mẫu máy cấu hình cao khi lên Unreal Engine</strong>
+          Bản 18.1 ra mắt gặp hàng loạt lỗi trễ mua tướng, sai vị trí xếp bàn, mất đồ trên Vòng Đi Chợ, giật lag trên điện thoại và thiếu phần lớn Sàn đấu Thần Thoại. Riot tự chỉ ra nguyên nhân là <strong>lệch mẫu thử trên PBE</strong>: đa số người chơi PBE dùng PC cấu hình cao nên số liệu test che khuất hoàn toàn lỗi trên điện thoại tầm thấp — đúng tập người chơi lớn nhất ở VN. Đội ngũ phải mở trang theo dõi lỗi <em>Follow the Fix</em>, tối ưu riêng cho máy yếu ở bản 18.7, đưa 99% vật phẩm sang Unreal vào bản 19.1 và đền bù 500 Treasure Tokens cho chủ sở hữu vật phẩm Mythic+.
+        </div>
+        <div class="insight-box insight-box--red" style="margin:0;">
+          <strong class="box-head">2. Giá Wisp đầu mùa quá đắt, lỗi ép tailoring &amp; tốn 5–10 giây mỗi vòng</strong>
+          Ở hai bản đầu (18.1–18.2), giá Wisp quá cao khiến cả phòng cảm thấy thiếu tiền mua tướng, buộc Riot phải giảm giá đồng loạt. Ở rank cao, hai Wisp <em>Salvager</em> (tách đồ) và <em>Abandon Ship</em> (bán toàn bộ bàn lấy vàng + lượt roll) bị tận dụng cơ chế tailoring để ép ra mỗi ván — Riot thừa nhận lẽ ra cả hai phải tính thêm phí vàng ngay từ ngày đầu. Ngoài ra, việc đọc và chọn Wisp ngốn thêm <strong>5–10 giây/vòng</strong>, làm giảm thời gian soi nhà và xếp bài.
+        </div>
+        <div class="insight-box" style="margin:0;">
+          <strong class="box-head">3. Tướng 4-tiền quá ổn định làm 5-tiền ít được cầm đồ</strong>
+          Vì tướng 4-tiền Mùa 18 rất đều còn nhiều tướng 5-tiền bị chia sức mạnh sang hiệu ứng tiện ích, người chơi khi lên 5-tiền 2 sao (như <em>Taric, Ashe</em>) hiếm khi chuyển đồ từ 4-tiền sang (ngoại trừ <em>Draven</em> và <em>Maokai</em> đầu mùa). Tộc <em>Hoa Linh (Blossom)</em> bị trùng vai trò khi cả <em>Ahri, Ashe, Alune</em> đều là tướng phép diện rộng ra chiêu chậm, rất khó vượt qua dàn chống chịu trâu.
+        </div>
+        <div class="insight-box" style="margin:0;">
+          <strong class="box-head">4. Kho Lõi &amp; Vòng Kỳ Ngộ ít được làm mới, mất Minimap trên PC</strong>
+          Do nhân lực dồn vào chuyển đổi Unreal Engine, kho Lõi Nâng Cấp, Vòng Kỳ Ngộ và Cổ Vật ở Mùa 18 gần như giữ nguyên từ trước (một số Lõi thậm chí phải rút gấp sát giờ ra mắt), kèm việc bỏ Minimap làm mất công cụ ping quen thuộc trên PC. Sang Mùa 19 (<em>Prismatic Tour</em>), Riot phải bổ sung lại ~100 Lõi mới (thay 30 Lõi cũ) và thêm 8 Vòng Kỳ Ngộ.
+        </div>
+      </div>
+
+      <h3>Đối chiếu kiến trúc hệ thống qua 3 mùa liên tiếp (Mùa 17 → Mùa 18 → Mùa 19)</h3>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Khía cạnh hệ thống</th>
+              <th>Mùa 17 (Thần Không Gian)</th>
+              <th>Mùa 18 (Đại Ngàn Kỳ Bí)</th>
+              <th>Mùa 19 (Prismatic Tour)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Engine &amp; Client Mobile</strong></td>
+              <td>Lịch sản xuất dồn sang Unreal; bản cũ ngốn RAM Mobile khi hiển thị các Thần.</td>
+              <td>Khung Unreal Engine mới (18.1 lỗi trễ shop, mất đồ Đi Chợ; tối ưu máy yếu tại 18.7).</td>
+              <td class="badge-good">Chuyển 99% vật phẩm sang Unreal ở bản 19.1, ổn định hiệu năng máy tầm thấp.</td>
+            </tr>
+            <tr>
+              <td><strong>Cơ chế lật kèo (Đi Chợ)</strong></td>
+              <td class="badge-bad">Bỏ Vòng Đi Chợ (thay bằng Thần Giới 2-4, 3-4, 4-4) → mất pha tự chọn mảnh đồ.</td>
+              <td class="badge-good">Khôi phục Vòng Đi Chợ &amp; Vòng Kỳ Ngộ từ ngày 1, trả lại tương tác 8 người.</td>
+              <td>Giữ Vòng Đi Chợ cốt lõi và bổ sung thêm 8 Vòng Kỳ Ngộ mới.</td>
+            </tr>
+            <tr>
+              <td><strong>Bể tướng &amp; Cấu trúc Tộc</strong></td>
+              <td>~63 tướng (giảm từ 100 ở Mùa 16), kén khung và dồn PR vào 5-tiền (Rhaast 22,3%).</td>
+              <td>~65 tướng / 35 tộc nhưng dùng mạng tộc 3-hệ + tộc dư tướng (Quái Rừng 11/10).</td>
+              <td>Giữ mạng tộc linh hoạt và làm mới thêm ~100 Lõi Nâng Cấp (thay 30 Lõi cũ).</td>
+            </tr>
+            <tr>
+              <td><strong>Cơ chế Kinh tế mùa</strong></td>
+              <td>Lễ vật Thần Giới khóa ≤8 vàng và ép gắn mảnh đồ vào tướng gây rối bàn.</td>
+              <td>Tinh Linh (Wisps) tiêu vàng trực tiếp theo vòng (giảm giá tại 18.1–18.2).</td>
+              <td>Tour Lăng Kính kiểm soát ngưỡng tăng sức mạnh theo mốc vòng cố định.</td>
+            </tr>
+            <tr>
+              <td><strong>Chỉ số giữ chân &amp; Meta</strong></td>
+              <td class="badge-bad">Giữ chân Twitch 34,6% (đáy 5.296 người xem); độ lệch meta 2,85 hạng.</td>
+              <td class="badge-good">Giữ chân Twitch 45,8% (+11,2 điểm %); Bản 18.7 thu hẹp độ lệch còn 0,62 hạng.</td>
+              <td>Mở đầu 23.095 người xem TB (12/2026) kèm khắc phục lỗi tồn đọng.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CHALLENGER CROSS-CHECK -->
+    <section id="sec-challenger" class="section-block pixel-box">
+      <div class="sec-tag">PHẦN 05 // ĐỐI CHIẾU RANK THÁCH ĐẤU VN</div>
+      <h2 class="sec-title">Đối chiếu dữ liệu toàn cầu với 1.081 trận Thách Đấu (Titovip#1806: 1.132 ĐNG → 1.264 ĐNG)</h2>
+
+      <p>
+        Để kiểm tra xem các nhận định từ số liệu toàn cầu và Dev Blog của Riot có đúng với trải nghiệm thực tế ở bậc xếp hạng cao hay không, mình trích xuất toàn bộ thống kê <strong>570 trận Mùa 17 (Thách Đấu 1.132 ĐNG)</strong> và <strong>511 trận Mùa 18 (Thách Đấu 1.264 ĐNG — đỉnh #39 VN, Top 0,002%)</strong> của tài khoản <strong>Titovip#1806</strong> trên MetaTFT. Số liệu cá nhân khớp sát với cả 3 điểm rút ra ở dữ liệu tổng:
+      </p>
+
+      <div class="figure-card">
+        <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/chart_04_challenger_crosscheck.png" data-zoom-caption="Biểu đồ 5: So sánh hiệu suất tướng/tộc trên 1.081 trận Thách Đấu VN của Titovip#1806 và lịch sử 10 mùa. Nguồn: MetaTFT.">
+          <img src="assets/tft_research/chart_04_challenger_crosscheck.png" alt="Biểu đồ đối chiếu 1.081 trận Thách Đấu của Titovip#1806 giữa Mùa 17 và Mùa 18" loading="lazy" />
+        </button>
+        <div class="figure-cap">
+          <span><strong>Biểu đồ 5.</strong> Trên cùng một tài khoản Thách Đấu, sang Mùa 18 số tướng đạt Avg &lt;4,0 tăng +55% (11→17), số tướng đạt tỉ lệ Top 1 ≥18% tăng gấp 2,2 lần (5→11), đạt 1.264 ĐNG (+132 ĐNG trong ít hơn 59 trận).</span>
+          <span class="figure-zoom-hint">[BẤM PHÓNG TO]</span>
+        </div>
+      </div>
+
+      <ul class="bullet-list">
+        <li><strong>Đối chiếu dàn Tank Mùa 17 → Mùa 18:</strong> Ở Mùa 17, dù phải dùng nhóm tank phổ biến trong ~30% số trận (<em>Tahm Kench</em> 170 trận Avg 4,21; <em>Nunu</em> 155 trận Avg 4,24; <em>Rammus</em> 153 trận Avg 4,30), hệ <strong>Tiên Phong chỉ đạt Avg 4,23</strong> và <strong>Đấu Sĩ đạt Avg 4,19</strong>. Sang Mùa 18 với dàn Tank mới dễ kẹp hơn (<em>Người Đá</em> 209 trận, <em>Amumu</em> 201 trận, <em>Ornn</em> 113 trận Avg 3,55), cùng hai hệ đó cải thiện lên <strong>Tiên Phong Avg 3,90 (-0,33 hạng)</strong> và <strong>Đấu Sĩ Avg 3,85 (-0,34 hạng)</strong>.</li>
+        <li><strong>Đối chiếu độ lệch 5-tiền Hiểm Họa ở Mùa 17:</strong> Tương tự số liệu toàn cầu trên MetaBot.GG (Rhaast 22,27% PR, Shen 18,23% PR), các quân bài cộng nhiều điểm nhất của mình ở Mùa 17 đều nằm ở nhóm 5-tiền/Hiểm Họa: <strong>Rhaast</strong> (115 trận, Avg 3,45, +1.893 ĐNG), <strong>Bard</strong> (126 trận, Avg 3,83, +1.649 ĐNG), <strong>Shen</strong> (89 trận, Avg 3,42, +1.211 ĐNG), <strong>Blitzcrank</strong> (113 trận, Avg 3,75, +1.079 ĐNG). Việc hạ bậc <em>Morgana</em> ở bản 17.3 chỉ đạt 79 trận (Top 1 11,4%).</li>
+        <li><strong>Đối chiếu vai trò 5-tiền tiện ích &amp; điểm yếu Hoa Linh ở Mùa 18:</strong> Ở Mùa 18, hai tướng cộng nhiều điểm nhất lại là <strong>Taric</strong> (159 trận, Avg 3,61, +1.842 ĐNG) và <strong>Ivern</strong> (148 trận, Avg 3,62, +1.823 ĐNG) — trùng khớp với nhận xét của Riot rằng ở rank cao, người chơi kẹp 5-tiền lấy hiệu ứng hỗ trợ và dồn đồ cho 4-tiền (<em>Ezreal</em> Avg 3,65, Top 1 23,2%) hoặc một số 5-tiền carry rõ vai (<em>Draven</em> 3,27 / Top 1 34,4%, <em>Lux</em> 3,27 / Top 4 74,3%). Đồng thời, điểm yếu của tộc <strong>Hoa Linh (97 trận, Avg 4,66, -161 ĐNG)</strong> và <strong>Ahri (67 trận, Avg 4,70, -131 ĐNG)</strong> cũng thể hiện rõ trong số liệu.</li>
+      </ul>
+
+      <div class="rank-proof-grid">
+        <div class="figure-card" style="margin:0;">
+          <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/tft_rank_history.jpg" data-zoom-caption="Lịch sử Xếp Hạng của Titovip#1806 (VN): Mùa 16 (1.112 ĐNG) → Mùa 17 (Thách Đấu 1.132 ĐNG / 570 trận) → Mùa 18 (Thách Đấu 1.264 ĐNG / 511 trận). Nguồn: MetaTFT.">
+            <img src="assets/tft_research/tft_rank_history.jpg" alt="Lịch sử rank Thách Đấu Mùa 17 và Mùa 18 của Titovip#1806" loading="lazy" />
+          </button>
+          <div class="figure-cap">
+            <span><strong>Lịch sử 2 mùa Thách Đấu liên tiếp:</strong> M17 1.132 ĐNG (570 trận) &amp; M18 1.264 ĐNG (511 trận).</span>
+            <span class="figure-zoom-hint">[PHÓNG TO]</span>
+          </div>
+        </div>
+        <div class="evidence-grid" style="margin:0;">
+          <div class="figure-card">
+            <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/metatft_set17_traits.webp" data-zoom-caption="Bảng thống kê toàn bộ Tộc/Hệ Mùa 17 (570 trận Thách Đấu) của Titovip#1806. Nguồn: MetaTFT.">
+              <img src="assets/tft_research/metatft_set17_traits.webp" alt="Bảng thống kê Tộc/Hệ Mùa 17 của Titovip#1806" loading="lazy" />
+            </button>
+            <div class="figure-cap">
+              <span><strong>Mùa 17 (MetaTFT):</strong> Toàn bộ nhóm tộc phổ biến đều tập trung ở mức Avg 4,13–4,33.</span>
+              <span class="figure-zoom-hint">[PHÓNG TO]</span>
+            </div>
+          </div>
+          <div class="figure-card">
+            <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/metatft_set18_traits.webp" data-zoom-caption="Bảng thống kê toàn bộ Tộc/Hệ Mùa 18 (511 trận Thách Đấu) của Titovip#1806. Nguồn: MetaTFT.">
+              <img src="assets/tft_research/metatft_set18_traits.webp" alt="Bảng thống kê Tộc/Hệ Mùa 18 của Titovip#1806" loading="lazy" />
+            </button>
+            <div class="figure-cap">
+              <span><strong>Mùa 18 (MetaTFT):</strong> Tiên Phong (3,90), Đấu Sĩ (3,85), Lục Bảo (3,61) cải thiện rõ.</span>
+              <span class="figure-zoom-hint">[PHÓNG TO]</span>
+            </div>
+          </div>
+          <div class="figure-card">
+            <button class="figure-trigger" type="button" data-zoom-src="assets/tft_challenger.jpg" data-zoom-caption="Hồ sơ đạt đỉnh #39 Thách Đấu VN (1.254 ĐNG, Top 0,002%, 680 trận tất cả chế độ, Hạng TB 3,99, Top 4 59,3%, Tag Đam Mê Thần Rừng). Nguồn: MetaTFT.">
+              <img src="assets/tft_challenger.jpg" alt="Hồ sơ Top #39 Thách Đấu VN Titovip#1806" loading="lazy" />
+            </button>
+            <div class="figure-cap">
+              <span><strong>Đỉnh Mùa 18:</strong> #39 VN (Top 0,002%) · TB 3,99 · Top 4 59,3%.</span>
+              <span class="figure-zoom-hint">[PHÓNG TO]</span>
+            </div>
+          </div>
+          <div class="figure-card">
+            <button class="figure-trigger" type="button" data-zoom-src="assets/tft_research/global_metabot_benchmarks.webp" data-zoom-caption="Bảng chuẩn kinh tế toàn cầu trên 13.263.100 trận Xếp Hạng. Nguồn: MetaBot.GG.">
+              <img src="assets/tft_research/global_metabot_benchmarks.webp" alt="Bảng chuẩn kinh tế 13,26 triệu trận trên MetaBot.GG" loading="lazy" />
+            </button>
+            <div class="figure-cap">
+              <span><strong>Chuẩn 13,26 triệu trận:</strong> Rank càng cao càng tiêu hết vàng dư (18,5 → 8,6g).</span>
+              <span class="figure-zoom-hint">[PHÓNG TO]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PRODUCT DESIGN LESSONS -->
+    <section id="sec-lessons" class="section-block pixel-box">
+      <div class="sec-tag">PHẦN 06 // 4 BÀI HỌC THIẾT KẾ GAME RÚT RA</div>
+      <h2 class="sec-title">Áp dụng trực tiếp vào thiết kế Economy, Retention và Kiểm thử game mới</h2>
+
+      <div class="two-col">
+        <div class="insight-box insight-box--cyan" style="margin:0;">
+          <strong class="box-head">1. Cơ chế gỡ cho người thua phải nhìn thấy được và tự chọn được</strong>
+          Bỏ Vòng Đi Chợ ở Mùa 17 cho thấy: cộng thưởng ngầm bằng hệ thống không thể thay thế cảm giác người chơi tự tay lấy món đồ mình cần. Khi làm luật chống lăn cầu tuyết (như luật <em>Truy Nã</em> trong IRICH Ver 2 hay bài cướp trong <em>Đổi Đi</em>), người ở dưới bảng phải nhìn thấy rõ cửa lật kèo và tự bấm chọn nó.
+        </div>
+        <div class="insight-box insight-box--cyan" style="margin:0;">
+          <strong class="box-head">2. Dùng lựa chọn tiêu tiền theo vòng thay cho khóa trần cứng</strong>
+          Khóa trần lễ vật ≤8 vàng ở Mùa 17 làm game phẳng. Ngược lại, Tinh Linh (Wisps) ở Mùa 18 hiệu quả hơn nhờ thu trực tiếp bằng vàng từng vòng — nhưng cần định giá hợp lý ngay từ đầu để tránh thiếu vàng đầu trận (như bản 18.1–18.2) và chặn mọi cách ép tỉ lệ ra đồ miễn phí.
+        </div>
+        <div class="insight-box insight-box--green" style="margin:0;">
+          <strong class="box-head">3. Mỗi lựa chọn thêm vào đều tốn thời gian đọc và tính của người chơi</strong>
+          Mỗi Wisp ở Mùa 18 ngốn thêm 5–10 giây đọc giữa vòng đấu ngắn; giống việc nhồi 117 lá bài + 6 Tướng có cooldown ở bản nháp IRICH đầu tiên làm người mới bị rối. Trong game casual phiên ngắn (3–5 phút), chiều sâu nên đến từ <strong>sự kết hợp giữa ít luật gọn</strong> (như tướng 3 tộc hoặc tộc dư tướng 11/10) thay vì viết quá nhiều chữ.
+        </div>
+        <div class="insight-box insight-box--green" style="margin:0;">
+          <strong class="box-head">4. Không dùng kết quả test trên máy mạnh để đánh giá trải nghiệm số đông</strong>
+          Sự cố Unreal Engine ở bản 18.1 là ví dụ rõ của <em>Sample-Size Bias</em>: khi Việt Nam chiếm tới 36,0% người chơi Xếp Hạng toàn cầu trên hệ Riot, việc kiểm tra hiệu năng và độ mượt thao tác trên máy tầm trung phải là điều kiện bắt buộc trước khi phát hành, không thể đợi người chơi gặp lỗi rồi mới vá.
+        </div>
+      </div>
+
+      <h3>Nguồn dữ liệu sử dụng</h3>
+      <ol class="source-list">
+        <li>Riot Games Official Dev Blog — <em>Dev TFT: SPACE GODS Reviewed</em> (Alex "BlueVelvet" Cole, Tim "Truexy" Jiang, Noemi "Bluecove" Coute): <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/dev/dev-tft-space-gods-reviewed/" target="_blank" rel="noopener">teamfighttactics.leagueoflegends.com/.../dev-tft-space-gods-reviewed/</a></li>
+        <li>Riot Games Official Dev Blog — <em>Dev TFT: Enchanted Wilds Reviewed</em> (Alex "BlueVelvet" Cole, Tim "Truexy" Jiang, Matthew "Witty" Wittrock): <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/dev/dev-tft-enchanted-wilds-reviewed/" target="_blank" rel="noopener">teamfighttactics.leagueoflegends.com/.../dev-tft-enchanted-wilds-reviewed/</a></li>
+        <li>TwitchTracker — <em>Teamfight Tactics Monthly Statistics</em> (12/2025 – 12/2026): <a href="https://twitchtracker.com/games/513143" target="_blank" rel="noopener">twitchtracker.com/games/513143</a></li>
+        <li>MetaBot.GG — <em>TFT Global Rank Distribution</em> (5.368.028 tài khoản cuối Mùa 18; 1.367.546 tài khoản 15 khu vực đầu Mùa 19), <em>Rank Benchmarks</em> (13.263.100 trận) &amp; <em>Legacy Final Comps/Traits</em> Mùa 17 &amp; Mùa 18: <a href="https://metabot.gg/en/TFT/rank-distribution" target="_blank" rel="noopener">metabot.gg/en/TFT/rank-distribution</a></li>
+        <li>MetaTFT — <em>Global Meta Comps Patch 18.7</em> (1.032.909 trận toàn cầu / 212.870 bàn Lục Bảo+) &amp; Hồ sơ đối chiếu <code>Titovip#1806</code> (VN — 570 trận M17 &amp; 511 trận M18): <a href="https://www.metatft.com/player/vn/Titovip-1806" target="_blank" rel="noopener">metatft.com/player/vn/Titovip-1806</a></li>
+      </ol>
+    </section>
+
+    <div class="bottom-cta pixel-box">
+      <div>
+        <strong style="color:var(--gold);font-size:17px;display:block;margin-bottom:4px;">Xem tiếp 4 dự án game tự thiết kế luật &amp; dựng bản chơi thử</strong>
+        <span style="color:var(--muted);font-size:14.5px;">IRICH 3D (200 ván bot), IRICH Ver 2 (kinh tế 40 ô VN), Đổi Đi (85 lá &amp; Rulebook PDF) và TitoFoundry 3D.</span>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="index.html#case-studies" class="pixel-btn pixel-btn--gold">← QUAY LẠI PORTFOLIO</a>
+        <a href="cv.html" target="_blank" rel="noopener" class="pixel-btn pixel-btn--ghost">XEM CV</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lb-backdrop" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="lb-inner">
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-bar">
+        <span id="lb-cap"></span>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <button id="lb-prev" class="pixel-btn pixel-btn--sm pixel-btn--ghost" type="button">◀ TRƯỚC</button>
+          <span id="lb-count" class="font-mono" style="font-size:12px;">1 / 1</span>
+          <button id="lb-next" class="pixel-btn pixel-btn--sm pixel-btn--ghost" type="button">TIẾP ▶</button>
+          <button id="lb-close" class="pixel-btn pixel-btn--sm pixel-btn--red" type="button">ĐÓNG [ESC]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="pixel-fx.js"></script>
+  <script>
+    (function () {
+      if (typeof window.initPixelFX === 'function') window.initPixelFX();
+
+      // CRT toggle (OFF by default)
+      const crtBtn = document.getElementById('toggle-crt');
+      if (crtBtn) {
+        crtBtn.addEventListener('click', () => {
+          const on = document.body.classList.toggle('scanlines-on');
+          crtBtn.textContent = on ? 'CRT: ON' : 'CRT: OFF';
+          crtBtn.setAttribute('aria-pressed', String(on));
+          crtBtn.classList.toggle('is-active', on);
+        });
+      }
+
+      // Lightbox zoom with Prev/Next navigation
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      const lbCount = document.getElementById('lb-count');
+      const lbPrev = document.getElementById('lb-prev');
+      const lbNext = document.getElementById('lb-next');
+      const lbClose = document.getElementById('lb-close');
+      const triggers = Array.from(document.querySelectorAll('[data-zoom-src]'));
+      let curIdx = 0;
+
+      function showIdx(idx) {
+        if (!triggers.length) return;
+        curIdx = (idx + triggers.length) % triggers.length;
+        const t = triggers[curIdx];
+        lbImg.src = t.getAttribute('data-zoom-src');
+        lbImg.alt = t.getAttribute('data-zoom-caption') || '';
+        lbCap.textContent = t.getAttribute('data-zoom-caption') || '';
+        if (lbCount) lbCount.textContent = `${curIdx + 1} / ${triggers.length}`;
+      }
+
+      function openLb(idx) {
+        showIdx(idx);
+        lb.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLb() {
+        lb.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      triggers.forEach((btn, i) => {
+        btn.addEventListener('click', () => openLb(i));
+      });
+
+      if (lbPrev) lbPrev.addEventListener('click', () => showIdx(curIdx - 1));
+      if (lbNext) lbNext.addEventListener('click', () => showIdx(curIdx + 1));
+      lbClose.addEventListener('click', closeLb);
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') showIdx(curIdx - 1);
+        if (e.key === 'ArrowRight') showIdx(curIdx + 1);
+      });
+
+      // Active jump-pill highlight on scroll
+      const pills = Array.from(document.querySelectorAll('.jump-pill'));
+      const secs = pills.map((p) => document.querySelector(p.getAttribute('href'))).filter(Boolean);
+      const onScroll = () => {
+        const y = window.scrollY + 180;
+        let activeId = secs[0]?.id;
+        for (const s of secs) {
+          if (s.offsetTop <= y) activeId = s.id;
+        }
+        pills.forEach((p) => p.classList.toggle('is-active', p.getAttribute('href') === '#' + activeId));
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>

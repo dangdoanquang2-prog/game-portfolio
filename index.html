@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đoàn Quang Đăng — Game Product Portfolio</title>
+  <meta name="description" content="Game Product Portfolio của Đoàn Quang Đăng: Phân tích TFT (#39 Thách Đấu VN), IRICH 3D, IRICH Ver 2, Đổi Đi và TitoFoundry 3D." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="pixel-mouse-canvas" aria-hidden="true"></canvas>
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- TOP ARCADE HUD -->
+  <header class="hud-bar" role="banner">
+    <div class="hud-inner">
+      <div class="hud-brand">
+        <span class="pixel-dot" aria-hidden="true"></span>
+        <span class="font-pixel hud-title">DANG.QUEST</span>
+        <span class="hud-badge">GAME PRODUCT</span>
+        <div id="hud-quest" class="hud-quest" title="Số Case Study đã xem">
+          <div class="hud-quest-pips" aria-hidden="true">
+            <span class="quest-pip" data-pip="0"></span>
+            <span class="quest-pip" data-pip="1"></span>
+            <span class="quest-pip" data-pip="2"></span>
+            <span class="quest-pip" data-pip="3"></span>
+            <span class="quest-pip" data-pip="4"></span>
+          </div>
+          <span id="quest-count">0/5</span>
+        </div>
+      </div>
+
+      <nav class="hud-nav" aria-label="Điều hướng chính">
+        <a href="#overview" class="hud-link">TỔNG QUAN</a>
+        <a href="#case-studies" class="hud-link">CASE STUDIES</a>
+        <a href="#background" class="hud-link">NỀN TẢNG</a>
+        <a href="#contact" class="hud-link">LIÊN HỆ</a>
+      </nav>
+
+      <div class="hud-controls">
+        <button id="toggle-fx" class="pixel-btn pixel-btn--sm is-active" type="button" aria-pressed="true" title="Bật/tắt hiệu ứng chuột 8-bit">
+          FX: ON
+        </button>
+        <button id="toggle-sfx" class="pixel-btn pixel-btn--sm" type="button" aria-pressed="false" title="Bật/tắt âm thanh 8-bit">
+          SFX: OFF
+        </button>
+        <button id="toggle-crt" class="pixel-btn pixel-btn--sm" type="button" aria-pressed="false" title="Bật/tắt hiệu ứng sọc CRT">
+          CRT: OFF
+        </button>
+      </div>
+    </div>
+
+    <!-- STICKY CASE JUMP BAR -->
+    <nav class="jump-bar" aria-label="Nhảy nhanh tới các Case Study">
+      <div class="jump-inner">
+        <a href="#case-tft" class="jump-pill is-active" data-target="case-tft">01. ĐTCL M17 vs M18</a>
+        <a href="#case-irich3d" class="jump-pill" data-target="case-irich3d">02. IRICH 3D</a>
+        <a href="#case-irichv2" class="jump-pill" data-target="case-irichv2">03. IRICH Ver 2</a>
+        <a href="#case-doidi" class="jump-pill" data-target="case-doidi">04. Đổi Đi</a>
+        <a href="#case-titofoundry" class="jump-pill" data-target="case-titofoundry">05. TitoFoundry 3D</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO: TOP-DOWN SUMMARY + 3 MECE PILLARS -->
+    <section id="overview" class="section-wrap hero" aria-labelledby="hero-heading">
+      <div class="hero-top">
+        <div class="avatar-wrap">
+          <button id="hero-avatar" type="button" class="avatar-frame" title="Bấm xem trạng thái nhân vật">
+            <svg class="pixel-sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="5" y="1" width="6" height="1" fill="#FACC15"/>
+              <rect x="4" y="2" width="8" height="2" fill="#1E293B"/>
+              <rect x="3" y="3" width="2" height="2" fill="#1E293B"/>
+              <rect x="11" y="3" width="2" height="2" fill="#1E293B"/>
+              <rect x="4" y="4" width="8" height="4" fill="#FDBA74"/>
+              <rect class="sprite-eye" x="5" y="5" width="2" height="2" fill="#0F172A"/>
+              <rect class="sprite-eye" x="9" y="5" width="2" height="2" fill="#0F172A"/>
+              <rect class="sprite-eye" x="5" y="5" width="1" height="1" fill="#FFFFFF"/>
+              <rect class="sprite-eye" x="9" y="5" width="1" height="1" fill="#FFFFFF"/>
+              <rect x="7" y="7" width="2" height="1" fill="#EA580C"/>
+              <rect x="3" y="8" width="10" height="5" fill="#2563EB"/>
+              <rect x="5" y="8" width="6" height="5" fill="#1D4ED8"/>
+              <rect x="7" y="9" width="2" height="3" fill="#38BDF8"/>
+              <rect x="12" y="9" width="3" height="3" fill="#FACC15"/>
+              <rect x="13" y="10" width="1" height="1" fill="#0F172A"/>
+              <rect x="4" y="13" width="3" height="2" fill="#334155"/>
+              <rect x="9" y="13" width="3" height="2" fill="#334155"/>
+            </svg>
+          </button>
+          <div id="avatar-speech" class="avatar-speech" hidden></div>
+        </div>
+
+        <div class="hero-copy">
+          <div class="quest-kicker">VNGGAMES LAUNCHPAD APPRENTICE 2026</div>
+          <h1 id="hero-heading" class="hero-title">
+            ĐOÀN QUANG ĐĂNG
+            <span class="hero-role">Ứng tuyển Game Product Intern</span>
+          </h1>
+          <p class="hero-desc">
+            Mình là sinh viên năm 4 UTH (<strong>GPA 3.85/4.0</strong>), hiện đạt <strong>Top #39 Thách Đấu ĐTCL VN</strong> (Mùa 18). Ngoài giờ học và leo rank, mình hay tự viết luật board game, game bài rồi code bản chơi thử với bạn bè để xem ý tưởng chạy thật có cuốn như lúc nghĩ hay không. Dưới đây là bài phân tích ĐTCL Mùa 17 → Mùa 18 và 4 game mình tự làm.
+          </p>
+          <div class="hero-actions">
+            <a href="#case-studies" class="pixel-btn pixel-btn--gold">XEM 5 CASE STUDIES</a>
+            <a href="tft-teardown.html" class="pixel-btn pixel-btn--ghost">BÀI NGHIÊN CỨU ĐTCL M17→M18</a>
+            <a href="cv.html" target="_blank" rel="noopener" class="pixel-btn pixel-btn--ghost">XEM CV</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 CAPABILITY PILLARS -->
+      <div class="mece-pillars" aria-label="3 nhóm kỹ năng chính">
+        <article class="pillar-card pixel-box">
+          <div class="pillar-tag text-gold">01. CHƠI &amp; PHÂN TÍCH GAME</div>
+          <h2>Nhìn game từ góc độ người chơi rank cao</h2>
+          <p>2 mùa liên tiếp Thách Đấu ĐTCL VN (Mùa 17: 1.132 ĐNG · Mùa 18: 1.264 ĐNG, đỉnh #39 VN) và Marshal Delta Force — đối chiếu trực tiếp với dữ liệu toàn cầu.</p>
+        </article>
+
+        <article class="pillar-card pixel-box">
+          <div class="pillar-tag text-gold">02. THIẾT KẾ &amp; CÂN BẰNG</div>
+          <h2>Tính số liệu trước, sửa luật bằng kết quả test</h2>
+          <p>Tự viết Rulebook, GDD, bảng tính Excel; bấm giờ chơi thử và cho bot chạy nhiều ván để bắt lỗi kẹt đồ hay lệch lượt đi trước khi chốt luật.</p>
+        </article>
+
+        <article class="pillar-card pixel-box">
+          <div class="pillar-tag text-gold">03. TỰ DỰNG BẢN CHƠI THỬ</div>
+          <h2>Làm được bản chạy thật để test sớm</h2>
+          <p>Dùng TypeScript, React 3D, Python, Excel và Blender để tự dựng bản chơi thử từ A–Z, kiểm chứng ý tưởng ngay thay vì chỉ để trên giấy.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5 CASE STUDIES (VERTICAL SCROLL + INLINE EXPANDABLE EVIDENCE) -->
+    <section id="case-studies" class="section-wrap" aria-labelledby="cases-heading">
+      <div class="section-head">
+        <div>
+          <div class="quest-kicker">5 CASE STUDIES CHI TIẾT</div>
+          <h2 id="cases-heading" class="section-title">PHÂN TÍCH GAME &amp; 4 DỰ ÁN TỰ LÀM</h2>
+        </div>
+      </div>
+
+      <div id="cases-container" class="cases-stack">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- ACADEMIC & DATA BACKGROUND -->
+    <section id="background" class="section-wrap" aria-labelledby="bg-heading">
+      <div class="section-head">
+        <div>
+          <div class="quest-kicker">NỀN TẢNG</div>
+          <h2 id="bg-heading" class="section-title">KINH NGHIỆM PHÂN TÍCH SỐ LIỆU &amp; NGHIÊN CỨU</h2>
+        </div>
+      </div>
+
+      <div class="bg-grid">
+        <article class="bg-card pixel-box">
+          <div class="bg-tag text-gold">NCKH TẠP CHÍ JTST (2024–2026)</div>
+          <h3>2 Bài báo Mô phỏng &amp; Tối ưu Hệ thống</h3>
+          <p>Trưởng nhóm chạy mô phỏng quy trình 270 kiện/ca bằng <strong>AnyLogic 8</strong> (sai số 3.04%, kiểm định ANOVA), giúp giảm <strong>63.3%</strong> ùn tắc và rút <strong>20.1%</strong> thời gian xử lý. Đồng tác giả bài 2 tính cấu hình xe/cẩu tối ưu (hiệu suất <strong>85.4%</strong>).</p>
+        </article>
+
+        <article class="bg-card pixel-box">
+          <div class="bg-tag text-gold">DỮ LIỆU &amp; TỰ ĐỘNG HÓA</div>
+          <h3>MIT Engineering, U&amp;I &amp; Penguin</h3>
+          <p>Tổng hợp <strong>1.000+ phiếu khảo sát</strong>, chạy kiểm tra <strong>63 kịch bản</strong> và viết tool xuất tự động <strong>26 bộ báo cáo</strong> bằng Excel &amp; Python. Rà soát 15 quy trình, làm sạch dữ liệu và bảng tính chấm điểm.</p>
+        </article>
+
+        <article class="bg-card pixel-box">
+          <div class="bg-tag text-gold">CÔNG CỤ THỰC HÀNH</div>
+          <h3>Excel Balance, Python &amp; Prototype</h3>
+          <p>Dùng tốt Excel (VBA, Solver, Power Query, Pivot) để làm bảng thông số, Python để chạy thử xác suất/điều phối, cùng TypeScript/React 3D/Blender để biến tài liệu GDD thành bản chơi thử thật.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section-wrap" aria-labelledby="contact-heading">
+      <div class="contact-box pixel-box">
+        <div class="quest-kicker">KẾT NỐI &amp; PHỎNG VẤN</div>
+        <h2 id="contact-heading" class="section-title">LIÊN HỆ</h2>
+        <p class="contact-desc">
+          Sẵn sàng làm việc <strong>Full-time Onsite</strong> tại VNG Campus (Quận 7, TP.HCM). Rất mong có dịp trao đổi trực tiếp về các dự án và cách tiếp cận thiết kế game.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:dangdoanquang2@gmail.com" class="pixel-btn pixel-btn--gold">dangdoanquang2@gmail.com</a>
+          <a href="tel:+84869916373" class="pixel-btn pixel-btn--ghost">(+84) 869 916 373</a>
+          <a href="https://github.com/dangdoanquang2-prog" target="_blank" rel="noopener" class="pixel-btn pixel-btn--ghost">GitHub Profile</a>
+          <a href="cv.html" target="_blank" rel="noopener" class="pixel-btn pixel-btn--ghost">XEM CV</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 ĐOÀN QUANG ĐĂNG • GAME PRODUCT PORTFOLIO</span>
+  </footer>
+
+  <!-- LIGHTBOX VIEWER -->
+  <div id="lightbox-modal" class="modal-backdrop lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to" hidden>
+    <div class="lightbox-window pixel-box">
+      <div class="lightbox-head">
+        <span id="lightbox-caption" class="lightbox-caption"></span>
+        <button id="lightbox-close" class="pixel-btn pixel-btn--sm pixel-btn--red" type="button">X CLOSE</button>
+      </div>
+      <img id="lightbox-img" src="" alt="" class="lightbox-img" />
+      <div class="lightbox-foot">
+        <button id="lightbox-prev" class="pixel-btn pixel-btn--sm pixel-btn--ghost" type="button">◀ TRƯỚC</button>
+        <span id="lightbox-counter" class="lightbox-counter">1 / 1</span>
+        <button id="lightbox-next" class="pixel-btn pixel-btn--sm pixel-btn--ghost" type="button">TIẾP ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="pixel-fx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
